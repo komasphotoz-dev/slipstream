@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komas Aerospace</title>
-<meta name="claude:search" content="A plain-English multi-page website about aerospace engineering, with a homepage of topic buttons and a plane lab where visitors design an aircraft and run simulated flight tests: how wings make lift, the four forces of flight, how a jet engine works, rocket maths and the history of flight, made by Komas Ako. Visitors tilt an interactive wing to see lift and stall, and try a rocket equation calculator. Sky-blue and white with international orange, condensed aircraft-marking type and hand-drawn technical diagrams. An educational microsite, field guide or explainer.">
+<meta name="claude:search" content="A plain-English multi-page website about aerospace engineering, with a homepage of topic buttons and a plane lab and a rocket lab where visitors design aircraft and rockets, run simulated tests, and save or share designs: how wings make lift, the four forces of flight, how a jet engine works, rocket maths and the history of flight, made by Komas Ako. Visitors tilt an interactive wing to see lift and stall, and try a rocket equation calculator. Sky-blue and white with international orange, condensed aircraft-marking type and hand-drawn technical diagrams. An educational microsite, field guide or explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 nav{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:60px;padding-inline:max(5vw,16px)}
 nav b{font:700 26px "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px;flex:none}
-nav .scroll{display:flex;gap:20px;white-space:nowrap}
+nav .scroll{display:flex;gap:14px;white-space:nowrap}
 nav .scroll a{flex:none;text-decoration:none;font-weight:500;padding:8px 0}
 nav .scroll a:hover{color:var(--or)}
 @media(min-width:1000px){nav .wrap{max-width:none}}
@@ -42,7 +42,7 @@ nav .scroll a:hover{color:var(--or)}
 <nav><div class="wrap">
   <a href="#" class="logo"><b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 15 C8 7 18 6 24 10 C17 11 9 13 2 15Z" fill="var(--or)"/><path d="M2 15 C9 14 17 13 24 10" stroke="var(--ink)" stroke-width="1.6" fill="none"/></svg>Komas Aerospace</b></a>
   <div class="scroll">
-    <a href="#">Home</a><a href="#lab">Plane lab</a><a href="#wing">The wing</a><a href="#forces">Four forces</a><a href="#fields">Fields</a><a href="#engine">Jet engines</a><a href="#orbit">Rockets</a><a href="#history">History</a><a href="#career">Careers</a>
+    <a href="#">Home</a><a href="#lab">Plane lab</a><a href="#rocketlab">Rocket lab</a><a href="#wing">The wing</a><a href="#forces">Four forces</a><a href="#fields">Fields</a><a href="#engine">Jet engines</a><a href="#orbit">Rockets</a><a href="#history">History</a><a href="#career">Careers</a>
   </div>
 </div></nav>
 
@@ -326,6 +326,9 @@ nav .logo{text-decoration:none;flex:none;white-space:nowrap}
 .form small{font-weight:400;color:var(--mute);font-size:13px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
 .panel{background:var(--bg);border-radius:10px;padding:clamp(14px,2vw,22px)}
+.saveRow{display:flex;flex-wrap:wrap;gap:8px}
+.saveRow input{flex:1 1 170px;font:16px Barlow,sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.mi{display:inline-flex}.mi button:first-child{border-radius:22px 0 0 22px;border-right:0}.mi .del{border-radius:0 22px 22px 0;padding:0 12px;font-size:20px;line-height:1}
 #plan{width:100%;height:auto;display:block;max-height:340px}
 .run{background:var(--or);border-color:var(--or);color:#141414;font-size:18px;min-height:52px;width:100%;margin:12px 0 14px}
 .run:disabled{opacity:.6;cursor:progress}
@@ -351,6 +354,12 @@ nav .logo{text-decoration:none;flex:none;white-space:nowrap}
     <div>
       <h3>Start from</h3>
       <div class="presets" id="presets"></div>
+      <h3>My planes</h3>
+      <div class="saveRow"><input id="dname" type="text" maxlength="30" placeholder="Name your plane" aria-label="Plane name"><button type="button" id="saveBtn">Save</button><button type="button" id="shareBtn">Copy share link</button></div>
+      <div class="presets" id="mine" style="margin-top:10px"></div>
+      <p class="note" id="shareMsg" aria-live="polite" style="margin:0 0 6px"></p>
+      <input id="shareLink" type="text" readonly hidden aria-label="Share link" style="width:100%;font:16px Barlow,sans-serif;min-height:44px;padding:0 10px;margin-bottom:14px;border-radius:8px;border:1.5px solid var(--line)">
+      <h3>Your design</h3>
       <form class="form" id="lf" novalidate>
         <label for="eng">Engine type<select id="eng"><option value="prop">Propeller</option><option value="jet">Jet</option></select></label>
         <label for="pw"><span id="pwL">Engine power (kW)</span><input id="pw" type="number" min="0" step="any" inputmode="decimal"></label>
@@ -374,6 +383,59 @@ nav .logo{text-decoration:none;flex:none;white-space:nowrap}
       <ol class="tests" id="tests"></ol>
       <h3 style="margin-top:22px">Test flight</h3>
       <svg id="profile" role="img" aria-label="Flight path from take-off to cruise"></svg>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#rocketlab{background:var(--ink);color:var(--bg)}
+#rocketlab .note,#rocketlab small{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+#rocketlab .panel{background:color-mix(in srgb,var(--bg) 7%,var(--ink));color:var(--bg)}
+#rocketlab button{border-color:var(--bg);color:var(--bg)}#rocketlab button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+#rocketlab .run{background:var(--or);border-color:var(--or);color:#141414}
+#rocketlab .form input,#rocketlab .form select{background:var(--ink);color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,var(--ink))}
+#rocketlab .tests li{border-color:color-mix(in srgb,var(--bg) 20%,var(--ink))}
+#rocketlab .tests p{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+#rocketlab .st{color:var(--bg)}
+.stage{border-top:2px solid color-mix(in srgb,var(--bg) 30%,var(--ink));padding-top:12px;margin-top:14px}
+.stage h3{margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:20px;align-items:end}
+#rkDraw{width:100%;height:auto;display:block;max-height:420px}
+.ladder{position:relative;margin:26px 0 8px;height:12px;border-radius:6px;background:color-mix(in srgb,var(--bg) 15%,var(--ink))}
+.ladder i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--or);width:0}
+.ladder u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--bg)}
+.lad{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.lad li{display:flex;justify-content:space-between;gap:12px;font-size:16px;opacity:.55}
+.lad li.ok{opacity:1;font-weight:600}.lad li.ok b{color:var(--or)}
+#rV{font:700 clamp(26px,3vw,34px)/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+</style>
+<section id="rocketlab" class="band page"><div class="wrap">
+  <h2>Rocket lab: will it reach orbit?</h2>
+  <p>Stack up to three stages, choose the engines and fuel, and see how far your rocket can go: into space, into orbit, or all the way to the Moon or Mars. Every stage is tested for lift-off, burn, g-force and build quality.</p>
+  <div class="lab">
+    <div>
+      <h3>Start from</h3>
+      <div class="presets" id="rPresets"></div>
+      <div class="form" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <label for="rStages">Number of stages<select id="rStages"><option value="1">1 stage</option><option value="2">2 stages</option><option value="3">3 stages</option></select></label>
+        <label for="rPay">Payload (tonnes)<input id="rPay" type="number" min="0" step="any" inputmode="decimal"><small>The satellite or spacecraft on top</small></label>
+      </div>
+      <div id="rStageBox"></div>
+      <p class="note" style="margin-top:14px">Stage 1 is at the bottom and fires first. Masses are in tonnes and thrust in kilonewtons. The figures for each trip include the speed lost to gravity and air on the way up.</p>
+    </div>
+    <div class="panel" id="rOut">
+      <div class="rk">
+        <svg id="rkDraw" viewBox="0 0 120 400" role="img" aria-label="Side view of your rocket"></svg>
+        <div>
+          <p class="note" style="margin:0">Total delta-v</p>
+          <div style="font:700 clamp(48px,6vw,68px)/1 'Barlow Condensed',sans-serif;color:var(--or)"><span id="rDv">0</span> km/s</div>
+          <div class="ladder" aria-hidden="true"><i id="rBar"></i></div>
+          <ul class="lad" id="rLad"></ul>
+        </div>
+      </div>
+      <button type="button" class="run" id="rRun">Run all launch tests</button>
+      <p id="rV"></p>
+      <ol class="tests" id="rTests"></ol>
     </div>
   </div>
 </div></section>
@@ -634,16 +696,128 @@ function labChanged(){
 $('lf').addEventListener('input',labChanged);$('lf').addEventListener('submit',e=>{e.preventDefault();runTests(true)});
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setP(labPresets[+b.dataset.p][1]);labChanged();b.setAttribute('aria-pressed','true');runTests(true)});
 $('runBtn').addEventListener('click',()=>runTests(true));
+/* saved and shared planes */
+const MKEY='komas-planes',SITE='https://komasphotoz-dev.github.io/slipstream/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mine=[];try{mine=JSON.parse(localStorage.getItem(MKEY)||'[]')}catch(e){}if(!Array.isArray(mine))mine=[];
+const keepMine=()=>{try{localStorage.setItem(MKEY,JSON.stringify(mine))}catch(e){}};
+function showMine(){$('mine').innerHTML=mine.length?mine.map((m,i)=>`<span class="mi"><button type="button" data-l="${i}">${esc(m.name)}</button><button type="button" class="del" data-d="${i}" aria-label="Delete ${esc(m.name)}">×</button></span>`).join(''):'<span class="note">Planes you save show up here, on this device.</span>'}
+function sharedDesign(){
+  let q;try{q=new URLSearchParams(location.search)}catch(e){return null}
+  const raw=q.get('plane');if(!raw)return null;const v=raw.split('~');if(v.length!==F.length)return null;
+  const o={};F.forEach((f,i)=>{o[f]=(f==='eng'||f==='flap'||f==='body')?v[i]:parseFloat(v[i])});
+  if(!['prop','jet'].includes(o.eng)||!['1.4','2.0','2.6'].includes(o.flap)||!['0.018','0.027','0.04'].includes(o.body)||!valid(o))return null;
+  return{p:o,name:(q.get('name')||'').slice(0,30)};
+}
+$('saveBtn').addEventListener('click',()=>{const p=readP();if(!valid(p)){$('shareMsg').textContent='Fill in every box before saving.';return}
+  const name=$('dname').value.trim().slice(0,30)||`My plane ${mine.length+1}`;$('dname').value=name;
+  const at=mine.findIndex(m=>m.name===name);if(at>=0)mine[at].p=p;else mine.push({name,p});keepMine();showMine();
+  $('shareMsg').textContent=`Saved “${name}” on this device.`});
+$('mine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d!==undefined){const m=mine.splice(+b.dataset.d,1)[0];keepMine();showMine();$('shareMsg').textContent=`Deleted “${m.name}”.`;return}
+  const m=mine[+b.dataset.l];if(!m)return;setP(m.p);$('dname').value=m.name;labChanged();runTests(true)});
+$('shareBtn').addEventListener('click',()=>{const p=readP();if(!valid(p)){$('shareMsg').textContent='Fill in every box before sharing.';return}
+  const name=$('dname').value.trim().slice(0,30);
+  const url=SITE+'?plane='+encodeURIComponent(F.map(f=>p[f]).join('~'))+(name?'&name='+encodeURIComponent(name):'')+'#lab';
+  const show=()=>{$('shareLink').hidden=false;$('shareLink').value=url;$('shareLink').select();$('shareMsg').textContent='Copy this link and send it to a friend:'};
+  try{navigator.clipboard.writeText(url).then(()=>{$('shareLink').hidden=true;$('shareMsg').textContent='Link copied. Paste it into a message to share your plane.'},show)}catch(e){show()}});
+showMine();
 {let saved=null;try{saved=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){}
- setP(saved&&F.every(f=>f in saved)?saved:labPresets[0][1]);
+ const sh=sharedDesign();
+ setP(sh?sh.p:saved&&F.every(f=>f in saved)?saved:labPresets[0][1]);
+ if(sh){$('dname').value=sh.name;$('shareMsg').textContent=sh.name?`You’re looking at a shared plane: “${sh.name}”. Press Run to test it.`:'You’re looking at a shared plane. Press Run to test it.';if(!location.hash)try{history.replaceState(null,'',location.pathname+location.search+'#lab')}catch(e){}}
  $('pwL').textContent=$('eng').value==='jet'?'Total engine thrust (kN)':'Engine power (kW)';
- if(!saved)document.querySelector('#presets button').setAttribute('aria-pressed','true');
+ if(!saved&&!sh)document.querySelector('#presets button').setAttribute('aria-pressed','true');
  drawPlan();runTests(false);}
 const pro=new ResizeObserver(()=>{if(lastRun&&!$('runBtn').disabled)drawProfile(lastRun[0],lastRun[1],1)});pro.observe($('profile'));
 
+/* rocket lab */
+const ENG={solid:['Solid',265,285,1.8],kero:['Kerosene',320,345,1.0],hydro:['Hydrogen',400,450,.36]};
+const DEST=[['Space (100 km)',2],['Low Earth orbit',9.4],['Geostationary transfer orbit',11.8],['Trip to the Moon',12.5],['Trip to Mars',13]];
+function rsim(st,pay){
+  const g0=9.81;let above=pay;const out=[];
+  for(let i=st.length-1;i>=0;i--){const s=st[i];const m0=above+s.prop+s.dry,mf=above+s.dry,isp=ENG[s.eng][i===0?1:2];
+    out[i]={m0,mf,isp,dv:isp*g0*Math.log(m0/mf)/1000,twr:s.thrust/(m0*g0),gEnd:s.thrust/(mf*g0),light:s.dry<.03*s.prop};above=m0}
+  const total=out.reduce((a,b)=>a+b.dv,0);
+  return{st:out,total,m0:above,reach:DEST.filter(d=>total>=d[1])};
+}
+
+const rPresets=[
+ ['Small rocket',[[{eng:'kero',prop:9.2,dry:1,thrust:190},{eng:'kero',prop:2,dry:.25,thrust:26}],.2]],
+ ['Medium rocket',[[{eng:'kero',prop:410,dry:25,thrust:7600},{eng:'kero',prop:107,dry:4,thrust:980}],15]],
+ ['Moon rocket',[[{eng:'kero',prop:2100,dry:130,thrust:35000},{eng:'hydro',prop:450,dry:40,thrust:5100},{eng:'hydro',prop:107,dry:12,thrust:1000}],45]],
+ ['Firework',[[{eng:'solid',prop:2,dry:1.5,thrust:30}],.5]]];
+$('rPresets').innerHTML=rPresets.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+let rState={st:rPresets[1][1][0].map(s=>({...s})),pay:rPresets[1][1][1]};
+const RKEY='komas-rocket';
+function rForm(){
+  $('rStages').value=rState.st.length;$('rPay').value=rState.pay;
+  $('rStageBox').innerHTML=rState.st.map((s,i)=>`<div class="stage"><h3>Stage ${i+1}${i===0?', the bottom':i===rState.st.length-1?', the top':''}</h3><div class="form">
+  <label for="re${i}">Engine and fuel<select id="re${i}" data-i="${i}" data-k="eng">${Object.entries(ENG).map(([k,v])=>`<option value="${k}"${k===s.eng?' selected':''}>${v[0]}</option>`).join('')}</select></label>
+  <label for="rt${i}">Thrust (kN)<input id="rt${i}" data-i="${i}" data-k="thrust" type="number" min="0" step="any" inputmode="decimal" value="${s.thrust}"></label>
+  <label for="rp${i}">Fuel (tonnes)<input id="rp${i}" data-i="${i}" data-k="prop" type="number" min="0" step="any" inputmode="decimal" value="${s.prop}"></label>
+  <label for="rd${i}">Empty stage (tonnes)<input id="rd${i}" data-i="${i}" data-k="dry" type="number" min="0" step="any" inputmode="decimal" value="${s.dry}"><small>Tanks, engines and structure</small></label></div></div>`).join('');
+}
+const rValid=()=>rState.pay>=0&&rState.st.every(s=>s.prop>=0&&s.dry>0&&s.thrust>=0);
+function rDraw(){
+  const el=$('rkDraw');if(!rValid()){el.innerHTML='';return}
+  const vol=rState.st.map(s=>s.prop/ENG[s.eng][3]+s.dry*.5),tot=vol.reduce((a,b)=>a+b,0)||1,top=70,H=400-top-30;
+  let y=400-30,s=`<path d="M38 ${400-30}L30 ${400-6}H90L82 ${400-30}Z" fill="color-mix(in srgb,var(--bg) 55%,var(--ink))"/>`;
+  const cols=['var(--alu)','color-mix(in srgb,var(--alu) 82%,var(--ink))','var(--alu)'];
+  rState.st.forEach((st,i)=>{const h=Math.max(vol[i]/tot*H,18);y-=h;s+=`<rect x="38" y="${y.toFixed(1)}" width="44" height="${h.toFixed(1)}" fill="${cols[i]}" stroke="var(--ink)" stroke-width="1.5"/><text x="60" y="${(y+h/2+5).toFixed(1)}" text-anchor="middle" font-size="14" style="fill:#141414">${i+1}</text>`});
+  s+=`<path d="M38 ${y}C38 ${y-30} 52 ${y-52} 60 ${y-60}C68 ${y-52} 82 ${y-30} 82 ${y}Z" fill="var(--or)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  el.innerHTML=s;
+}
+function rLive(){
+  if(!rValid()){$('rDv').textContent='—';return}
+  const r=rsim(rState.st,rState.pay);$('rDv').textContent=r.total.toFixed(1);
+  $('rBar').style.width=Math.min(r.total/14*100,100)+'%';
+  $('rLad').innerHTML=DEST.map(d=>`<li class="${r.total>=d[1]?'ok':''}"><span>${d[0]}</span><b>${d[1]} km/s</b></li>`).join('');
+  return r;
+}
+function rTestList(r){
+  const t=[],st=rState.st,s1=r.st[0];
+  t.push([s1.twr<1?'fail':s1.twr<1.2?'warn':'pass','Lift-off',s1.twr.toFixed(2)+'×',s1.twr<1?'The engines push less than the rocket weighs, so it never leaves the pad.':s1.twr<1.2?'It lifts off, but so slowly that it wastes fuel fighting gravity. Aim for at least 1.2.':'Thrust beats weight, so it climbs off the pad.']);
+  r.st.forEach((x,i)=>{
+    if(i>0)t.push([x.twr<.4?'warn':'pass',`Stage ${i+1} ignition`,x.twr.toFixed(2)+'×',x.twr<.4?'This stage’s engine is weak for its weight, so it would lose height before it speeds up.':'Enough thrust to keep accelerating once the stage below drops away.']);
+    t.push([x.gEnd>8?'warn':'pass',`Stage ${i+1} burn`,x.dv.toFixed(2)+' km/s',`Adds ${x.dv.toFixed(2)} km/s. At the end of the burn the crew would feel ${x.gEnd.toFixed(1)} g`+(x.gEnd>8?', which is too much for people.':'.')]);
+  });
+  const light=st.findIndex((x,i)=>r.st[i].light);
+  t.push([light>=0?'warn':'pass','Build check',light>=0?`Stage ${light+1}`:'OK',light>=0?`Stage ${light+1}’s empty mass is under 3% of its fuel. Nobody has ever built tanks that light.`:'Every stage’s empty mass is realistic for its fuel load.']);
+  const best=r.reach[r.reach.length-1];
+  t.push([r.total>=9.4?'pass':r.total>=2?'warn':'fail','Mission',best?best[0]:'Stays low',r.total>=9.4?`Enough speed for: ${best[0]}, with ${(r.total-best[1]).toFixed(1)} km/s to spare.`:r.total>=2?'Reaches space, then falls back to Earth. It needs 9.4 km/s for orbit.':'It doesn’t have enough speed to reach space.']);
+  return t;
+}
+function rRun(animate){
+  if(!rValid()){$('rV').textContent='Fill in every box. Empty stage mass must be above zero.';$('rTests').innerHTML='';return}
+  const r=rLive(),t=rTestList(r),fails=t.filter(x=>x[0]==='fail').length,warns=t.filter(x=>x[0]==='warn').length;
+  $('rOut').classList.remove('stale');
+  const verdict=r.st[0].twr<1?'Stuck on the pad':fails?`Grounded: ${fails} test${fails>1?'s':''} failed`:r.total>=9.4?`Mission success: ${r.reach[r.reach.length-1][0]}`+(warns?`, with ${warns} warning${warns>1?'s':''}`:''):'Suborbital: up and back down';
+  const row=(x,done)=>`<li><span class="st ${done?x[0]:''}">${done?{pass:'Pass',warn:'Warning',fail:'Fail'}[x[0]]:'Waiting'}</span><b>${x[1]}</b><strong>${done?x[2]:''}</strong><p>${done?x[3]:'Not tested yet'}</p></li>`;
+  const fin=()=>{$('rV').textContent=verdict;$('rV').style.color=fails?'#ff6b6b':'';$('rRun').disabled=false;$('rRun').textContent='Run all launch tests again'};
+  if(!animate||reduce){$('rTests').innerHTML=t.map(x=>row(x,true)).join('');fin();return}
+  if(innerWidth<900)$('rOut').scrollIntoView({behavior:'smooth'});
+  $('rRun').disabled=true;$('rRun').textContent='Launching…';$('rV').textContent='Running launch tests…';$('rV').style.color='';
+  $('rTests').innerHTML=t.map(x=>row(x,false)).join('');
+  const lis=$('rTests').children;let i=0;
+  const tick=()=>{if(i>=t.length){fin();return}lis[i].outerHTML=row(t[i],true);i++;setTimeout(tick,320)};setTimeout(tick,250);
+}
+function rChanged(){rDraw();rLive();try{localStorage.setItem(RKEY,JSON.stringify(rState))}catch(e){}
+  document.querySelectorAll('#rPresets button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('rOut').classList.add('stale');$('rV').textContent='Rocket changed: run the tests again';$('rV').style.color=''}
+$('rStageBox').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,k=el.dataset.k;if(!k)return;rState.st[i][k]=k==='eng'?el.value:parseFloat(el.value);rChanged()});
+$('rPay').addEventListener('input',e=>{rState.pay=parseFloat(e.target.value);rChanged()});
+$('rStages').addEventListener('change',e=>{const n=+e.target.value;while(rState.st.length<n)rState.st.push({eng:'hydro',prop:20,dry:2,thrust:300});rState.st.length=n;rForm();rChanged()});
+$('rPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=rPresets[+b.dataset.p][1];rState={st:p[0].map(s=>({...s})),pay:p[1]};rForm();rChanged();b.setAttribute('aria-pressed','true');rRun(true)});
+$('rRun').addEventListener('click',()=>rRun(true));
+{let sv=null;try{sv=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){}
+ if(sv&&Array.isArray(sv.st)&&sv.st.length>=1&&sv.st.length<=3&&sv.st.every(s=>s&&ENG[s.eng]))rState=sv;else document.querySelector('#rPresets button[data-p="1"]').setAttribute('aria-pressed','true');
+ rForm();rDraw();rRun(false);}
+
 /* pages */
 const topics=[
- ['lab','Plane lab','Design your own aircraft and put it through nine flight tests.','<path d="M28 4 L31 20 L52 28 L52 32 L31 28 L30 42 L37 48 L37 51 L28 48 L19 51 L19 48 L26 42 L25 28 L4 32 L4 28 L25 20Z" fill="var(--alu)" stroke="var(--ink)" stroke-width="2"/><circle cx="28" cy="24" r="4" fill="var(--or)"/>'],
+ ['lab','Plane lab','Design your own aircraft, test it in nine flight tests, then save it or share it.','<path d="M28 4 L31 20 L52 28 L52 32 L31 28 L30 42 L37 48 L37 51 L28 48 L19 51 L19 48 L26 42 L25 28 L4 32 L4 28 L25 20Z" fill="var(--alu)" stroke="var(--ink)" stroke-width="2"/><circle cx="28" cy="24" r="4" fill="var(--or)"/>'],
+ ['rocketlab','Rocket lab','Stack stages, pick engines and see if your rocket reaches orbit, the Moon or Mars.','<path d="M28 4 C36 12 38 24 36 38 H20 C18 24 20 12 28 4Z" fill="var(--or)" stroke="var(--ink)" stroke-width="2.5"/><path d="M20 30 L12 42 H20Z M36 30 L44 42 H36Z" fill="var(--ink)"/><path d="M22 42 H34 M22 47 H34" stroke="var(--blue)" stroke-width="3"/>'],
  ['wing','The wing','Tilt a real wing shape and watch lift, drag and stall happen.','<path d="M4 34 C14 18 40 16 52 24 C38 27 20 30 4 34Z" fill="var(--or)"/><path d="M4 34 C20 32 36 29 52 24" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M28 26 V8" stroke="var(--ink)" stroke-width="3"/><path d="M22 13 L28 6 L34 13" fill="none" stroke="var(--ink)" stroke-width="3"/>'],
  ['forces','Four forces','Lift, weight, thrust and drag, and how pilots balance them.','<g stroke="var(--or)" stroke-width="4"><path d="M28 28 V6M28 28 V50M28 28 H6M28 28 H50"/></g><circle cx="28" cy="28" r="6" fill="var(--ink)"/>'],
  ['fields','Six fields','The different jobs inside aerospace, from structures to spacecraft.','<g fill="var(--ink)"><rect x="6" y="8" width="18" height="10" rx="2"/><rect x="32" y="8" width="18" height="10" rx="2"/><rect x="6" y="24" width="18" height="10" rx="2"/><rect x="32" y="24" width="18" height="10" rx="2"/><rect x="6" y="40" width="18" height="10" rx="2"/></g><rect x="32" y="40" width="18" height="10" rx="2" fill="var(--or)"/>'],
