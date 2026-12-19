@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komas Aerospace</title>
-<meta name="claude:search" content="A plain-English multi-page website about aerospace engineering, with a homepage of topic buttons: how wings make lift, the four forces of flight, how a jet engine works, rocket maths and the history of flight, made by Komas Ako. Visitors tilt an interactive wing to see lift and stall, and try a rocket equation calculator. Sky-blue and white with international orange, condensed aircraft-marking type and hand-drawn technical diagrams. An educational microsite, field guide or explainer.">
+<meta name="claude:search" content="A plain-English multi-page website about aerospace engineering, with a homepage of topic buttons and a plane lab where visitors design an aircraft and run simulated flight tests: how wings make lift, the four forces of flight, how a jet engine works, rocket maths and the history of flight, made by Komas Ako. Visitors tilt an interactive wing to see lift and stall, and try a rocket equation calculator. Sky-blue and white with international orange, condensed aircraft-marking type and hand-drawn technical diagrams. An educational microsite, field guide or explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ nav .scroll a:hover{color:var(--or)}
 <nav><div class="wrap">
   <a href="#" class="logo"><b><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 15 C8 7 18 6 24 10 C17 11 9 13 2 15Z" fill="var(--or)"/><path d="M2 15 C9 14 17 13 24 10" stroke="var(--ink)" stroke-width="1.6" fill="none"/></svg>Komas Aerospace</b></a>
   <div class="scroll">
-    <a href="#">Home</a><a href="#wing">The wing</a><a href="#forces">Four forces</a><a href="#fields">Fields</a><a href="#engine">Jet engines</a><a href="#orbit">Rockets</a><a href="#history">History</a><a href="#career">Careers</a>
+    <a href="#">Home</a><a href="#lab">Plane lab</a><a href="#wing">The wing</a><a href="#forces">Four forces</a><a href="#fields">Fields</a><a href="#engine">Jet engines</a><a href="#orbit">Rockets</a><a href="#history">History</a><a href="#career">Careers</a>
   </div>
 </div></nav>
 
@@ -74,8 +74,8 @@ nav .logo{text-decoration:none;flex:none;white-space:nowrap}
 <section class="band"><div class="wrap hero">
   <div>
     <h1>Aerospace engineering, from the wing up</h1>
-    <p class="lede">A plain-English guide to how aircraft and spacecraft work, and how engineers design them. Pick a topic below, or start with the wing and fly it yourself.</p>
-    <div class="cta"><a href="#wing">Fly the wing</a><a href="#pages">See all topics</a></div>
+    <p class="lede">A plain-English guide to how aircraft and spacecraft work, and how engineers design them. Pick a topic below, or design your own plane and see if it flies.</p>
+    <div class="cta"><a href="#lab">Build your own plane</a><a href="#wing">Fly the wing</a><a href="#pages">See all topics</a></div>
   </div>
   <svg viewBox="0 0 800 420" role="img" aria-label="Light aircraft climbing through the sky with airflow lines behind it">
     <ellipse cx="640" cy="330" rx="150" ry="34" fill="var(--bg)" opacity=".7"/><ellipse cx="560" cy="345" rx="110" ry="26" fill="var(--bg)" opacity=".85"/>
@@ -316,6 +316,68 @@ nav .logo{text-decoration:none;flex:none;white-space:nowrap}
   </div>
 </div></section>
 
+
+<style>
+#lab{background:var(--alu)}
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:20px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}
+.form input,.form select{font:16px Barlow,sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.form small{font-weight:400;color:var(--mute);font-size:13px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.panel{background:var(--bg);border-radius:10px;padding:clamp(14px,2vw,22px)}
+#plan{width:100%;height:auto;display:block;max-height:340px}
+.run{background:var(--or);border-color:var(--or);color:#141414;font-size:18px;min-height:52px;width:100%;margin:12px 0 14px}
+.run:disabled{opacity:.6;cursor:progress}
+#vL{font:700 clamp(26px,3vw,34px)/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+.tests{list-style:none;margin:0;padding:0}
+.tests li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.tests .st{font-weight:700;font-size:14px;padding:2px 8px;border-radius:12px;text-align:center;border:1.5px solid var(--line);color:var(--mute)}
+.st.pass{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--ink)}
+.st.warn{border-color:#e0a100;background:color-mix(in srgb,#e0a100 22%,transparent);color:var(--ink)}
+.st.fail{border-color:#d62828;background:color-mix(in srgb,#d62828 18%,transparent);color:var(--ink)}
+.tests b{font-weight:600}
+.tests strong{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.tests p{grid-column:2/-1;margin:0;font-size:15px;color:var(--mute)}
+.stale .tests,.stale #profile{opacity:.4}
+#profile{width:100%;display:block}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lab" class="band page"><div class="wrap">
+  <h2>Plane lab: build it, then test it</h2>
+  <p>Design your own aircraft, then put it through nine simulated flight tests: take-off, stall, climb, top speed, ceiling, stability, a steep turn, an engine-out glide and landing. Start from a ready-made design or type in your own numbers.</p>
+  <div class="lab">
+    <div>
+      <h3>Start from</h3>
+      <div class="presets" id="presets"></div>
+      <form class="form" id="lf" novalidate>
+        <label for="eng">Engine type<select id="eng"><option value="prop">Propeller</option><option value="jet">Jet</option></select></label>
+        <label for="pw"><span id="pwL">Engine power (kW)</span><input id="pw" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label for="mass">Total mass (kg)<input id="mass" type="number" min="1" step="any" inputmode="decimal"><small>Plane, fuel, people and cargo</small></label>
+        <label for="span">Wingspan (m)<input id="span" type="number" min="0.1" step="any" inputmode="decimal"><small>Tip to tip</small></label>
+        <label for="area">Wing area (m²)<input id="area" type="number" min="0.1" step="any" inputmode="decimal"></label>
+        <label for="flap">Flaps<select id="flap"><option value="1.4">None</option><option value="2.0">Flaps</option><option value="2.6">Flaps and slats</option></select><small>Extra lift for take-off and landing</small></label>
+        <label for="body">Body shape<select id="body"><option value="0.018">Sleek</option><option value="0.027">Normal</option><option value="0.04">Draggy</option></select></label>
+        <label for="rwy">Runway length (m)<input id="rwy" type="number" min="1" step="any" inputmode="decimal"></label>
+        <label for="tail">Tail size (% of wing)<input id="tail" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label for="arm">Wing to tail (m)<input id="arm" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label for="cg">Centre of gravity (%)<input id="cg" type="number" step="any" inputmode="decimal"><small>How far back along the wing the weight sits</small></label>
+      </form>
+      <p class="note" style="margin-top:14px">A simplified physics model made for learning. It's good for comparing designs, not for building a real aircraft.</p>
+    </div>
+    <div class="panel" id="labOut">
+      <svg id="plan" viewBox="0 0 400 300" role="img" aria-label="Top view of your aircraft"></svg>
+      <button type="button" class="run" id="runBtn">Run all flight tests</button>
+      <p id="vL"></p>
+      <p id="feel" class="note" style="margin:0 0 10px"></p>
+      <ol class="tests" id="tests"></ol>
+      <h3 style="margin-top:22px">Test flight</h3>
+      <svg id="profile" role="img" aria-label="Flight path from take-off to cruise"></svg>
+    </div>
+  </div>
+</div></section>
+
 <style>
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline}
@@ -435,8 +497,153 @@ $('aoa').addEventListener('input',draw);$('spd').addEventListener('input',draw);
 const ro=new ResizeObserver(draw);ro.observe(svg);
 draw();
 
+
+/* plane lab */
+function sim(p){
+  const g=9.81,W=p.mass*g,S=p.area,b=p.span,AR=b*b/S,k=1/(Math.PI*.8*AR),cd0=+p.body,clf=+p.flap,clc=1.4,c=S/b;
+  const rho=h=>1.225*Math.exp(-h/8500),snd=h=>Math.max(295,340.3-.0041*h);
+  const T=(V,h)=>{const s=rho(h)/1.225;return p.eng==='jet'?p.pw*1000*s**.7*(1-.35*V/snd(h)):Math.min(16*p.pw*s,.8*p.pw*1000*s/Math.max(V,1))};
+  const D=(V,h,n=1)=>{const q=.5*rho(h)*V*V,CL=n*W/(q*S),M=V/snd(h),w=M>.78?20*(M-.78)**4:0;return q*S*(cd0+w+k*CL*CL)};
+  const Vs=(h,n=1,cl=clc)=>Math.sqrt(2*n*W/(rho(h)*S*cl));
+  const vmax=h=>.99*snd(h);
+  const roc=h=>{let best=-1e9,vb=0;const v0=1.2*Vs(h),st=Math.max(1,v0*.02);for(let V=v0;V<=vmax(h);V+=st){const r=(T(V,h)-D(V,h))*V/W;if(r>best){best=r;vb=V}}return[best,vb]};
+  const top=h=>{let t=0;for(let V=1.2*Vs(h);V<=vmax(h);V+=1)if(T(V,h)>=D(V,h))t=V;return t};
+  const Vl=1.2*Vs(0,1,clf);let v=0,x=0,t=0,ok=true;
+  while(v<Vl){const q=.5*1.225*v*v,Lf=q*S*.5,Dg=q*S*(cd0+.01+k*.25),F=T(v,0)-Dg-.03*Math.max(W-Lf,0);if(F<=0){ok=false;break}v+=F/p.mass*.05;x+=v*.05;t+=.05;if(t>600){ok=false;break}}
+  const toDist=ok?x+3*Vl:Infinity,roll=x;
+  const r0=roc(0);let ceil=0;
+  if(r0[0]>=.5){for(let h=0;h<=30000;h+=100){if(roc(h)[0]<.5)break;ceil=h}}
+  const tops=top(0);
+  let tv=0;for(let V=1.2*Vs(0,2);V<=vmax(0);V+=1)if(T(V,0)>=D(V,0,2)){tv=V;break}
+  const Vh=p.tail/100*p.arm/c,hn=.2+.4*Vh,sm=hn-p.cg/100;
+  const glide=.5*Math.sqrt(Math.PI*.8*AR/cd0);
+  const vsl=Vs(0,1,clf),land=(1.15*vsl)**2/(2*.35*g)+286;
+  /* flight path */
+  const path=[[0,0]];let px=Math.min(roll,ok?roll:p.rwy)/1000,ph=0;if(ok)path.push([px,0]);
+  let target=0;
+  if(ok){
+    target=Math.min(ceil*.85,11000);
+    if(r0[0]<.5){path.push([px+.4,15],[px+1.2,0])}
+    else{for(let h=0;h<target;h+=150){const[r,vb]=roc(h);if(r<.3)break;px+=vb*(150/r)/1000;ph=h+150;path.push([px,ph])}
+      path.push([px+Math.max(px*.5,15),ph])}
+  }else path.push([p.rwy/1000,0],[p.rwy/1000+.15,0]);
+  return{AR,c,k,Vs0:Vs(0),Vsf:vsl,ok,toDist,roll,roc0:r0[0],ceil,tops,mach:tops/snd(0),tv,turnR:tv?tv*tv/(g*Math.tan(Math.PI/3)):0,sm,hn,glide,land,path,load:p.mass/S};
+}
+
+const labPresets=[
+ ['Light trainer',{eng:'prop',pw:120,mass:1100,span:11,area:16.2,flap:'2.0',body:'0.027',tail:23,arm:4.6,cg:30,rwy:800}],
+ ['Motor glider',{eng:'prop',pw:40,mass:600,span:18,area:15,flap:'1.4',body:'0.018',tail:14,arm:5,cg:30,rwy:600}],
+ ['Airliner',{eng:'jet',pw:240,mass:70000,span:34,area:122,flap:'2.6',body:'0.018',tail:25,arm:12,cg:35,rwy:2500}],
+ ['Fast jet',{eng:'jet',pw:120,mass:14000,span:10,area:28,flap:'2.0',body:'0.027',tail:20,arm:5,cg:28,rwy:2500}],
+ ['Flying brick',{eng:'prop',pw:60,mass:2000,span:6,area:6,flap:'1.4',body:'0.04',tail:8,arm:2,cg:45,rwy:800}]];
+const F=['eng','pw','mass','span','area','flap','body','rwy','tail','arm','cg'];
+$('presets').innerHTML=labPresets.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+const readP=()=>{const o={};F.forEach(f=>{const v=$(f).value;o[f]=(f==='eng'||f==='flap'||f==='body')?v:parseFloat(v)});return o};
+const setP=o=>{F.forEach(f=>{$(f).value=o[f]});};
+const valid=p=>p.mass>0&&p.span>0&&p.area>0&&p.rwy>0&&p.pw>=0&&p.tail>=0&&p.arm>=0&&isFinite(p.cg);
+const kt=v=>Math.round(v*1.944),fmt=n=>Math.round(n).toLocaleString('en-GB');
+const LKEY='komas-lab';
+function labTests(p,r){
+  const t=[];
+  if(!r.ok)t.push(['fail','Take-off run','—',p.pw<=0?'No engine power, so it never gets moving. Gliders need a tow or a launch.':'It never reaches lift-off speed: the engine can’t beat drag and rolling friction.']);
+  else if(r.toDist>p.rwy)t.push(['fail','Take-off run',fmt(r.toDist)+' m',`Needs ${fmt(r.toDist)} m to get airborne, but the runway is only ${fmt(p.rwy)} m.`]);
+  else t.push([r.toDist>.85*p.rwy?'warn':'pass','Take-off run',fmt(r.toDist)+' m',r.toDist>.85*p.rwy?'Gets off the ground, but with almost no runway to spare.':`Airborne with ${fmt(p.rwy-r.toDist)} m of runway to spare.`]);
+  t.push([kt(r.Vsf)>140?'warn':'pass','Stall speed',kt(r.Vs0)+' kt',`The slowest it can fly before the wing stops lifting: ${kt(r.Vs0)} knots, or ${kt(r.Vsf)} knots with flaps down.`+(kt(r.Vsf)>140?' That makes for very fast, tricky landings.':'')]);
+  const fpm=Math.round(r.roc0*196.85);
+  t.push([r.roc0>=2?'pass':r.roc0>=.5?'warn':'fail','Climb rate',r.roc0>0?fmt(fpm)+' ft/min':'none',r.roc0>=2?'Climbs away from the ground strongly.':r.roc0>=.5?'Climbs, but only slowly. Hills and hot days would be a problem.':'There isn’t enough spare power to climb.']);
+  t.push([r.tops>0?'pass':'fail','Top speed',r.tops>0?kt(r.tops)+' kt':'—',r.tops>0?(r.mach>=.94?`About Mach ${r.mach.toFixed(2)} at sea level. That's the top of this simulator, which stops at the speed of sound.`:`The fastest it can fly level at sea level, about ${Math.round(r.tops*3.6)} km/h.`):'The engine can’t hold it in level flight at any speed.']);
+  t.push([r.ceil>=3000?'pass':r.ceil>0?'warn':'fail','Service ceiling',r.ceil>0?fmt(r.ceil)+' m':'0 m',r.ceil>0?`The highest it can climb before the thin air leaves it no spare power: ${fmt(r.ceil*3.281)} ft.`+(r.ceil<3000?' Too low to cross big mountains.':''):'It can’t climb at all.']);
+  const sm=r.sm*100;
+  t.push([sm<0?'fail':sm<5||sm>30?'warn':'pass','Pitch stability',Math.round(sm)+'%',sm<0?'Unstable: if the nose rises it keeps rising. Move the weight forward or make the tail bigger.':sm<5?'Only just stable, so it would feel twitchy and nervous.':sm>30?'Very stable, but so nose-heavy that it’s hard to lift the nose for take-off.':'Stable: if a gust bumps the nose, it settles back by itself.']);
+  t.push([r.tv?'pass':'fail','Steep turn, 60° bank',r.tv?fmt(r.turnR)+' m':'—',r.tv?`Holds a 2 g turn, with a turning circle about ${fmt(r.turnR*2)} m wide.`:'Can’t hold a 2 g turn: it would stall or run out of power.']);
+  t.push([r.glide>=10?'pass':'warn','Engine-out glide',r.glide.toFixed(1)+' km',`With the engine stopped at 1,000 m it glides about ${r.glide.toFixed(1)} km.`+(r.glide<10?' Not far, so pick a landing spot fast.':'')]);
+  t.push([r.land>p.rwy?'fail':r.land>.85*p.rwy?'warn':'pass','Landing distance',fmt(r.land)+' m',r.land>p.rwy?`Needs ${fmt(r.land)} m to land and stop, more than the ${fmt(p.rwy)} m runway.`:`Lands and stops in ${fmt(r.land)} m from a 15 m height.`]);
+  return t;
+}
+function feel(p,r){
+  const l=r.load,a=r.AR;
+  const s1=l<30?'light and floaty, so gusts throw it around':l<150?'a steady ride, like most small planes':l<450?'a firm, smooth ride that needs long runways':'very heavy on its wings';
+  const s2=a>15?'long glider-like wings that are efficient but slow to roll':a<4?'short stubby wings that roll quickly but lose speed in turns':'normal wings that balance roll and efficiency';
+  return `Handling: wing loading ${Math.round(l)} kg/m² gives ${s1}. Aspect ratio ${a.toFixed(1)} means ${s2}.`;
+}
+function drawPlan(){
+  const p=readP(),el=$('plan');if(!valid(p)){el.innerHTML='';return}
+  const S=p.area,b=p.span,c=S/b,cr=1.25*c,ct=.75*c,sw=p.eng==='jet'?Math.tan(25*Math.PI/180):0;
+  const St=p.tail/100*S,bt=Math.sqrt(Math.max(St,0)*4.5),ctl=bt?St/bt:0;
+  const fl=Math.max(p.arm*1.6,cr*3,2),fw=Math.max(fl*.085,.3);
+  const yw=fl*.3,yt=yw+.25*cr+p.arm-.25*ctl;
+  const len=Math.max(fl,yt+ctl,yw+b/2*sw+ct),wid=Math.max(b,bt,fw);
+  const s=Math.min(370/wid,250/len),ox=200,oy=(300-len*s)/2+8;
+  const X=x=>(ox+x*s).toFixed(1),Y=y=>(oy+y*s).toFixed(1);
+  const sm=r=>`M${X(0)} ${Y(r)}`;
+  const wing=`M${X(-fw/2)} ${Y(yw)}L${X(-b/2)} ${Y(yw+b/2*sw+(cr-ct)/2)}L${X(-b/2)} ${Y(yw+b/2*sw+(cr-ct)/2+ct)}L${X(-fw/2)} ${Y(yw+cr)}L${X(fw/2)} ${Y(yw+cr)}L${X(b/2)} ${Y(yw+b/2*sw+(cr-ct)/2+ct)}L${X(b/2)} ${Y(yw+b/2*sw+(cr-ct)/2)}L${X(fw/2)} ${Y(yw)}Z`;
+  const tail=bt?`<rect x="${X(-bt/2)}" y="${Y(yt)}" width="${(bt*s).toFixed(1)}" height="${(ctl*s).toFixed(1)}" rx="2" fill="var(--alu)" stroke="var(--ink)" stroke-width="2"/>`:'';
+  const body=`<path d="M${X(0)} ${Y(0)}C${X(fw/2)} ${Y(0)} ${X(fw/2)} ${Y(fl*.1)} ${X(fw/2)} ${Y(fl*.2)}L${X(fw*.18)} ${Y(fl)}L${X(-fw*.18)} ${Y(fl)}L${X(-fw/2)} ${Y(fl*.2)}C${X(-fw/2)} ${Y(fl*.1)} ${X(-fw/2)} ${Y(0)} ${X(0)} ${Y(0)}Z" fill="var(--alu)" stroke="var(--ink)" stroke-width="2"/>`;
+  let eng='';
+  if(p.pw>0){if(p.eng==='prop')eng=`<rect x="${X(-Math.max(fw*1.4,1)/2)}" y="${(oy-4).toFixed(1)}" width="${(Math.max(fw*1.4,1)*s).toFixed(1)}" height="4" rx="2" fill="var(--ink)"/>`;
+  else{const ex=b/2*.33,el2=Math.max(cr*.7,.5),ew=Math.max(fw*.45,.25);eng=[-1,1].map(d=>`<rect x="${X(d*ex-ew/2)}" y="${Y(yw+ex*sw-el2*.55)}" width="${(ew*s).toFixed(1)}" height="${(el2*s).toFixed(1)}" rx="3" fill="var(--ink)"/>`).join('')}}
+  const r=sim(p),ycg=yw+p.cg/100*cr,ynp=yw+r.hn*cr;
+  el.innerHTML=`${body}<path d="${wing}" fill="var(--alu)" stroke="var(--ink)" stroke-width="2"/>${tail}${eng}
+  <line x1="${(ox-26)}" y1="${Y(ynp)}" x2="${(ox+26)}" y2="${Y(ynp)}" stroke="var(--blue)" stroke-width="3"/><text x="${ox-30}" y="${(+Y(ynp)+5).toFixed(1)}" text-anchor="end" font-size="14" style="fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:5px">Balance point</text>
+  <circle cx="${ox}" cy="${Y(ycg)}" r="7" fill="var(--or)" stroke="var(--ink)" stroke-width="2"/><text x="${ox+30}" y="${(+Y(ycg)+5).toFixed(1)}" font-size="14" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">Weight (CG)</text>
+  <text x="200" y="${(oy-12).toFixed(1)}" text-anchor="middle" font-size="14" style="fill:var(--mute)">Span ${b} m, nose up</text>`;
+}
+let lastRun=null,anim=0;
+function drawProfile(r,p,prog){
+  const sv=$('profile'),W=sv.clientWidth||600,H=210,pl=68,pb=30,pt=14;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
+  if(!r){sv.innerHTML='';return}
+  const pts=r.path,xm=Math.max(...pts.map(q=>q[0]),p.rwy/1000*1.3,1),hm=Math.max(...pts.map(q=>q[1]),400)*1.15;
+  const sx=x=>pl+x/xm*(W-pl-12),sy=h=>H-pb-h/hm*(H-pb-pt);
+  const d=pts.map((q,i)=>(i?'L':'M')+sx(q[0]).toFixed(1)+' '+sy(q[1]).toFixed(1)).join('');
+  let s=`<rect x="${sx(0)}" y="${H-pb-3}" width="${(sx(p.rwy/1000)-sx(0)).toFixed(1)}" height="6" fill="var(--ink)" opacity=".7"/><text x="${sx(0)}" y="${H-8}" font-size="13" style="fill:var(--mute)">Runway</text>`;
+  s+=`<line x1="${pl}" y1="${H-pb}" x2="${W-8}" y2="${H-pb}" stroke="var(--line)"/><text x="${W-10}" y="${H-8}" text-anchor="end" font-size="13" style="fill:var(--mute)">${xm.toFixed(0)} km</text>`;
+  s+=`<text x="${pl-6}" y="${pt+10}" text-anchor="end" font-size="13" style="fill:var(--mute)">${fmt(hm)} m</text><text x="${pl-6}" y="${H-pb}" text-anchor="end" font-size="13" style="fill:var(--mute)">0</text>`;
+  s+=`<path id="fp" d="${d}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+  sv.innerHTML=s;
+  const fp=$('fp'),L=fp.getTotalLength(),pos=fp.getPointAtLength(L*prog),ahead=fp.getPointAtLength(Math.min(L,L*prog+2)),ang=Math.atan2(ahead.y-pos.y,ahead.x-pos.x)*180/Math.PI;
+  fp.setAttribute('stroke-dasharray',`${L*prog} ${L}`);
+  let end='';
+  if(prog>=1){end=!r.ok?`<text x="${pos.x-4}" y="${pos.y-12}" text-anchor="end" font-size="15" style="fill:#d62828">Ran off the end of the runway</text>`:r.roc0<.5?`<text x="${pos.x}" y="${pos.y-14}" text-anchor="end" font-size="15" style="fill:#d62828">Too weak to climb</text>`:`<text x="${Math.min(pos.x,W-10)}" y="${pos.y-14}" text-anchor="end" font-size="15">Cruising at ${fmt(pts[pts.length-1][1])} m</text>`+(r.toDist>p.rwy?`<text x="${sx(p.rwy/1000)+6}" y="${H-pb-10}" font-size="14" style="fill:#d62828">Needed more runway than it had</text>`:'')}
+  sv.insertAdjacentHTML('beforeend',`<g transform="translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M10 0L-8 -3L-10 -8L-12 -8L-11 0L-8 3Z" fill="${!r.ok&&prog>=1?'#d62828':'var(--or)'}" stroke="var(--ink)" stroke-width="1.2"/></g>${end}`);
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runTests(animate){
+  const p=readP();cancelAnimationFrame(anim);$('labOut').classList.remove('stale');
+  if(!valid(p)){$('vL').textContent='Fill in every box with a number above zero';$('tests').innerHTML='';$('feel').textContent='';drawProfile(null);return}
+  const r=sim(p),t=labTests(p,r);lastRun=[r,p];
+  const fails=t.filter(x=>x[0]==='fail').length,warns=t.filter(x=>x[0]==='warn').length;
+  const verdict=fails?`Grounded: ${fails} of 9 tests failed`:warns?`It flies, with ${warns} warning${warns>1?'s':''}`:'Cleared for flight: passed all 9 tests';
+  const row=(x,done)=>`<li><span class="st ${done?x[0]:''}">${done?{pass:'Pass',warn:'Warning',fail:'Fail'}[x[0]]:'Waiting'}</span><b>${x[1]}</b><strong>${done?x[2]:''}</strong><p>${done?x[3]:'Not tested yet'}</p></li>`;
+  const finish=()=>{$('vL').textContent=verdict;$('vL').style.color=fails?'#d62828':'';$('feel').textContent=feel(p,r);$('runBtn').disabled=false;$('runBtn').textContent='Run all flight tests again';
+    if(animate&&!reduce){const t0=performance.now(),step=now=>{const k=Math.min((now-t0)/2600,1);drawProfile(r,p,k);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}else drawProfile(r,p,1)};
+  if(!animate||reduce){$('tests').innerHTML=t.map(x=>row(x,true)).join('');finish();return}
+  if(innerWidth<900)$('labOut').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  $('runBtn').disabled=true;$('runBtn').textContent='Testing…';$('vL').textContent='Running flight tests…';$('vL').style.color='';$('feel').textContent='';drawProfile(r,p,0);
+  $('tests').innerHTML=t.map(x=>row(x,false)).join('');
+  const lis=$('tests').children;let i=0;
+  const tick=()=>{if(i>=t.length){finish();return}lis[i].outerHTML=row(t[i],true);i++;setTimeout(tick,320)};
+  setTimeout(tick,250);
+}
+function labChanged(){
+  drawPlan();$('pwL').textContent=$('eng').value==='jet'?'Total engine thrust (kN)':'Engine power (kW)';
+  try{localStorage.setItem(LKEY,JSON.stringify(readP()))}catch(e){}
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  if(lastRun){$('labOut').classList.add('stale');$('vL').textContent='Design changed: run the tests again';$('vL').style.color=''}
+}
+$('lf').addEventListener('input',labChanged);$('lf').addEventListener('submit',e=>{e.preventDefault();runTests(true)});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setP(labPresets[+b.dataset.p][1]);labChanged();b.setAttribute('aria-pressed','true');runTests(true)});
+$('runBtn').addEventListener('click',()=>runTests(true));
+{let saved=null;try{saved=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){}
+ setP(saved&&F.every(f=>f in saved)?saved:labPresets[0][1]);
+ $('pwL').textContent=$('eng').value==='jet'?'Total engine thrust (kN)':'Engine power (kW)';
+ if(!saved)document.querySelector('#presets button').setAttribute('aria-pressed','true');
+ drawPlan();runTests(false);}
+const pro=new ResizeObserver(()=>{if(lastRun&&!$('runBtn').disabled)drawProfile(lastRun[0],lastRun[1],1)});pro.observe($('profile'));
+
 /* pages */
 const topics=[
+ ['lab','Plane lab','Design your own aircraft and put it through nine flight tests.','<path d="M28 4 L31 20 L52 28 L52 32 L31 28 L30 42 L37 48 L37 51 L28 48 L19 51 L19 48 L26 42 L25 28 L4 32 L4 28 L25 20Z" fill="var(--alu)" stroke="var(--ink)" stroke-width="2"/><circle cx="28" cy="24" r="4" fill="var(--or)"/>'],
  ['wing','The wing','Tilt a real wing shape and watch lift, drag and stall happen.','<path d="M4 34 C14 18 40 16 52 24 C38 27 20 30 4 34Z" fill="var(--or)"/><path d="M4 34 C20 32 36 29 52 24" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M28 26 V8" stroke="var(--ink)" stroke-width="3"/><path d="M22 13 L28 6 L34 13" fill="none" stroke="var(--ink)" stroke-width="3"/>'],
  ['forces','Four forces','Lift, weight, thrust and drag, and how pilots balance them.','<g stroke="var(--or)" stroke-width="4"><path d="M28 28 V6M28 28 V50M28 28 H6M28 28 H50"/></g><circle cx="28" cy="28" r="6" fill="var(--ink)"/>'],
  ['fields','Six fields','The different jobs inside aerospace, from structures to spacecraft.','<g fill="var(--ink)"><rect x="6" y="8" width="18" height="10" rx="2"/><rect x="32" y="8" width="18" height="10" rx="2"/><rect x="6" y="24" width="18" height="10" rx="2"/><rect x="32" y="24" width="18" height="10" rx="2"/><rect x="6" y="40" width="18" height="10" rx="2"/></g><rect x="32" y="40" width="18" height="10" rx="2" fill="var(--or)"/>'],
