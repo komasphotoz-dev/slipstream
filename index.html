@@ -545,7 +545,7 @@ nav .logo{text-decoration:none;flex:none;white-space:nowrap}
 <section id="aircraft" class="band page"><div class="wrap">
   <h2>Four famous aircraft</h2>
   <p>A fighter that defended Britain, the first supersonic airliner in regular service, the jumbo jet and the fastest jet ever flown by a pilot. Figures are rounded.</p>
-  <h3 style="margin-top:20px">Top speed, km/h</h3>
+  <h3 style="margin-top:20px">Speed in km/h: top speed, or cruise for the airliners</h3>
   <div class="bars" id="acBars" style="margin-top:10px"></div>
   <div class="acs" id="acList"></div>
 </div></section>
@@ -1073,7 +1073,7 @@ const oro=new ResizeObserver(()=>{if(!$('oFire').disabled)oDraw(oLast,1)});oro.o
 
 /* famous aircraft */
 const acs=[
- ['Supermarine Spitfire','UK, first flew 1936',[['Role','Single-seat fighter'],['Top speed','About 580 km/h (early models), over 700 km/h (later ones)'],['Number built','About 20,000'],['Engine','Rolls-Royce Merlin piston engine, later the Griffon']],'Designed by R. J. Mitchell’s team, with a thin elliptical wing that gave low drag and gentle handling. It fought in the Battle of Britain in 1940.',650,{eng:'prop',pw:770,mass:2700,span:11.2,area:22.5,flap:'2.0',body:'0.018',tail:15,arm:5.2,cg:28,rwy:800}],
+ ['Supermarine Spitfire','UK, first flew 1936',[['Role','Single-seat fighter'],['Top speed','About 580 km/h (early models), over 700 km/h (later ones)'],['Number built','About 20,000'],['Engine','Rolls-Royce Merlin piston engine, later the Griffon']],'Designed by R. J. Mitchell’s team, with a thin elliptical wing that gave low drag and gentle handling. It fought in the Battle of Britain in 1940.',720,{eng:'prop',pw:770,mass:2700,span:11.2,area:22.5,flap:'2.0',body:'0.018',tail:15,arm:5.2,cg:28,rwy:800}],
  ['Concorde','UK and France, first flew 1969',[['Role','Supersonic airliner'],['Cruise speed','Mach 2, about 2,180 km/h'],['Number built','20'],['In service','1976 to 2003']],'It crossed from London to New York in about three and a half hours, flying so high that passengers could see the curve of the Earth.',2180,null],
  ['Boeing 747','USA, first flew 1969',[['Role','Wide-body airliner, the “jumbo jet”'],['Cruise speed','About 900 km/h'],['Number built','About 1,570, until 2023'],['Passengers','Around 400 in a typical layout']],'Its huge size made long-haul flights cheaper, so far more people could afford to fly abroad.',920,{eng:'jet',pw:1000,mass:333000,span:59.6,area:511,flap:'2.6',body:'0.018',tail:27,arm:30,cg:33,rwy:3000}],
  ['Lockheed SR-71 Blackbird','USA, first flew 1964',[['Role','High-altitude spy plane'],['Top speed','Over Mach 3, record of about 3,530 km/h'],['Number built','32'],['Retired','1998 (US Air Force)']],'It flew around 25 km up, faster than missiles could catch it. Its titanium skin got so hot that the plane grew several centimetres in flight.',3530,null]];
